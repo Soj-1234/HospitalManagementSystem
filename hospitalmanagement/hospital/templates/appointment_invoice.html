@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Appointment Invoice</title>
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; }
+        .container { width: 100%; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #000; text-align: left; }
+        .footer { margin-top: 50px; text-align: center; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Life Sync Health</h1>
+        <h3>Appointment Invoice</h3>
+    </div>
+
+    <table>
+        <tr>
+            <th>Invoice ID</th>
+            <td>{{ appointment.id }}</td>
+        </tr>
+        <tr>
+            <th>Doctor</th>
+            <td>{{ appointment.doctor.name }} ({{ appointment.doctor.special }})</td>
+        </tr>
+        <tr>
+            <th>Patient</th>
+            <td>{{ appointment.patient.name }} ({{ appointment.patient.gender }})</td>
+        </tr>
+        <tr>
+            <th>Date</th>
+            <td>{{ appointment.date }}</td>
+        </tr>
+        <tr>
+            <th>Time</th>
+            <td>{{ appointment.time }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ appointment.status }}</td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        <p>Thank you for visiting Life Sync Health!</p>
+    </div>
+</div>
+</body>
+</html>

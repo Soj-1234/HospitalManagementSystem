@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block body %}
+<h3 class="mb-4">Admin Dashboard</h3>
+
+<div class="row text-white">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-primary p-3">
+            <h4>Total Doctors</h4>
+            <h2>{{ doctor_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-success p-3">
+            <h4>Total Patients</h4>
+            <h2>{{ patient_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-warning p-3">
+            <h4>Total Appointments</h4>
+            <h2>{{ appointment_count }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h4>Appointment Status Breakdown</h4>
+    <canvas id="statusChart" width="400" height="200"></canvas>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('statusChart').getContext('2d');
+    const statusChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: {{ status_labels|safe }},
+            datasets: [{
+                label: 'Appointments by Status',
+                data: {{ status_values|safe }},
+                backgroundColor: ['#007bff', '#28a745', '#ffc107', '#dc3545'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+{% endblock %}

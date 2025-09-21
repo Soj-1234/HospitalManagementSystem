@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Select Patient - Invoice{% endblock %}
+{% block body %}
+<h3>Select a patient to generate invoice</h3>
+<ul class="list-group">
+    {% for patient in patients %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ patient.name }} - {{ patient.mobile }}
+        <a href="{% url 'patient_invoice_with_id' patient.id %}" class="btn btn-sm btn-success">View</a>
+        <a href="{% url 'patient_invoice_with_id' patient.id %}?format=pdf" class="btn btn-sm btn-danger">Download PDF</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+<div class='container' style="margin-top:50px">
+<!--<h2 class="text-center">About Us</h2>-->
+<h2 class="text-center text-primary fw-bold mb-4">About Us</h2>
+<div class="row align-items-center">
+    <div class="col-md-6">
+        <img src="{% static 'images/hospital.png' %}" alt="About LifeSync Health" class="img-fluid rounded-4 shadow">
+    </div>
+    <div class="col-md-6">
+        <p class="fs-5">
+            <strong>LifeSync Health</strong> is a powerful and user-friendly hospital management system created 
+            to simplify and digitize healthcare services.
+        </p>
+        <p class="fs-5">
+            Our platform enables patients to book appointments easily, doctors to manage schedules efficiently, 
+            and hospitals to maintain digital records securely.
+        </p>
+        <p class="fs-5">
+            Built using the Django framework, our system ensures a seamless experience, fast performance, 
+            and scalability for real-world healthcare needs.
+        </p>
+        <p class="fs-5">
+            We aim to bridge the gap between care and convenience through innovative technology.
+        </p>
+    </div>
+</div>
+
+
+
+
+
+</div>
+
+{% endblock %}

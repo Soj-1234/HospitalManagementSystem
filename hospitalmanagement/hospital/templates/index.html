@@ -1,0 +1,62 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block title %}Admin Dashboard - LifeSync{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2>👨‍⚕️ LifeSync Admin Dashboard</h2>
+        <p class="text-muted">Manage doctors, patients, appointments, and invoices</p>
+    </div>
+
+    <div class="row text-center">
+        <!-- Doctors -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title text-primary">🩺 Doctors</h4>
+                    <p class="card-text">Manage doctor profiles.</p>
+                    <a href="{% url 'view_doctor' %}" class="btn btn-outline-primary">View</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patients -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-success shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title text-success">👨‍👩‍👧‍👦 Patients</h4>
+                    <p class="card-text">Manage patient records.</p>
+                    <a href="{% url 'view_patient' %}" class="btn btn-outline-success">View</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointments -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-info shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title text-info">📅 Appointments</h4>
+                    <p class="card-text">Manage appointment requests.</p>
+                    <a href="{% url 'view_appointment' %}" class="btn btn-outline-info">View</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invoices -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-warning shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title text-warning">📄 Invoices</h4>
+                    <p class="card-text">Access patient invoices and history.</p>
+                    <a href="{% url 'patient_invoice' %}" class="btn btn-outline-warning">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a href="{% url 'logout' %}" class="btn btn-danger">🚪 Logout</a>
+    </div>
+</div>
+{% endblock %}
